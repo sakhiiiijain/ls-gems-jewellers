@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <div className="wrap pt-28 pb-24 lg:pt-36">
-        <nav aria-label="Breadcrumb" className="pb-6 text-charcoal/75">
+        <nav aria-label="Breadcrumb" className="pb-6 text-ink/75">
           <ol className="flex flex-wrap gap-x-2">
             <li><Link href="/collections" className="link-quiet">Collections</Link> /</li>
             <li><Link href={`/collections/${home}`} className="link-quiet">{collectionName(home)}</Link></li>
@@ -47,11 +47,11 @@ export default async function Page({ params }: Props) {
               <a href={tel(site.desks[0].number)} className="link">Call {site.desks[0].number}</a>
             </div>
             <div className="mt-10"><Facts product={p} /></div>
-            <p className="mt-8 text-charcoal/80">The price follows the day’s gold rate, with making charges itemised. You can see this piece at our showroom in Churi Bazar. <Link href="/policies#hallmarking" className="link">How hallmarking works</Link></p>
+            <p className="mt-8 text-ink/80">The price follows the day’s gold rate, with making charges itemised. You can see this piece at our showroom in Churi Bazar. <Link href="/policies#hallmarking" className="link">How hallmarking works</Link></p>
           </div>
         </div>
       </div>
-      <section className="wrap border-t border-espresso/15 pt-20 pb-32">
+      <section className="wrap border-t border-strong/15 pt-20 pb-32">
         <div className="flex flex-wrap items-end justify-between gap-5 pb-10"><Lines className="title" lines={["Related creations"]} /><Rise><Link href={`/collections/${home}`} className="link">All {collectionName(home)}</Link></Rise></div>
         <RelatedPieces products={related(p)} />
       </section>

@@ -21,12 +21,12 @@ export default function Page() {
         <nav aria-label="On this page" className="lg:col-span-3"><ul className="space-y-2 lg:sticky lg:top-32">{sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="link-quiet inline-block py-1">{s.title}</a></li>)}</ul></nav>
         <div className="lg:col-span-7 lg:col-start-5">
           {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-espresso/15 py-10 first:border-0 first:pt-0">
+            <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-strong/15 py-10 first:border-0 first:pt-0">
               <h2 className="title">{s.title}</h2>
-              <div className="mt-6 max-w-[40rem] space-y-4">{s.body.map((b) => <p key={b}>{b}</p>)}{s.steps && <ol className="list-decimal space-y-2 pl-5 marker:text-gold-ink">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>}</div>
+              <div className="mt-6 max-w-[40rem] space-y-4">{s.body.map((b) => <p key={b}>{b}</p>)}{s.steps && <ol className="list-decimal space-y-2 pl-5 marker:text-gild">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>}</div>
             </section>
           ))}
-          <p className="border-t border-espresso/15 pt-8">Questions? Call the retail desk on <a href={tel(site.desks[0].number)} className="link">{site.desks[0].number}</a>.</p>
+          <p className="border-t border-strong/15 pt-8">Questions? Call the retail desk on <a href={tel(site.desks[0].number)} className="link">{site.desks[0].number}</a>.</p>
         </div>
       </div>
     </>

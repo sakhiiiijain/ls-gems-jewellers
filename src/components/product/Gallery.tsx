@@ -20,7 +20,7 @@ export function Gallery({ images, slug, compact = false }: { images: Picture[]; 
     onTouchEnd: (e: React.TouchEvent) => { const d = e.changedTouches[0].clientX - start.current; if (many && Math.abs(d) > 45) step(d < 0 ? 1 : -1); },
   };
   const frame = (
-    <div {...swipe} className={`relative overflow-hidden bg-[#ece5d6] ${compact ? "aspect-[4/5] md:h-full md:aspect-auto" : "aspect-[4/5]"}`}
+    <div {...swipe} className={`relative overflow-hidden bg-plate ${compact ? "aspect-[4/5] md:h-full md:aspect-auto" : "aspect-[4/5]"}`}
       onPointerMove={(e) => { if (e.pointerType !== "mouse" || compact) return; const b = e.currentTarget.getBoundingClientRect(); setLens(`${((e.clientX - b.left) / b.width) * 100}% ${((e.clientY - b.top) / b.height) * 100}%`); }}
       onPointerLeave={() => setLens(null)}>
       <AnimatePresence initial={false}>
@@ -45,7 +45,7 @@ export function Gallery({ images, slug, compact = false }: { images: Picture[]; 
         <ul className="mt-3 flex gap-3 overflow-x-auto p-0.5">
           {images.map((im, i) => (
             <li key={im.src + i}><button type="button" onClick={() => setAt(i)} aria-label={`Photograph ${i + 1} of ${images.length}`} aria-current={i === at}
-              className="relative block h-28 w-[5.6rem] cursor-pointer overflow-hidden outline outline-1 outline-transparent transition-[outline-color,opacity] duration-300 aria-[current=false]:opacity-65 aria-[current=false]:hover:opacity-100 aria-[current=true]:outline-gold-ink"><Photo picture={{ ...im, alt: "" }} sizes="6rem" /></button></li>
+              className="relative block h-28 w-[5.6rem] cursor-pointer overflow-hidden outline outline-1 outline-transparent transition-[outline-color,opacity] duration-300 aria-[current=false]:opacity-65 aria-[current=false]:hover:opacity-100 aria-[current=true]:outline-gild"><Photo picture={{ ...im, alt: "" }} sizes="6rem" /></button></li>
           ))}
         </ul>
       )}

@@ -9,4 +9,4 @@ export function Intro() {
     </div>
   );
 }
-export const introScript = `try{if(location.pathname!=='/'||sessionStorage.ls)document.documentElement.dataset.intro='seen';sessionStorage.ls=1}catch(e){document.documentElement.dataset.intro='seen'}`;
+export const introScript = `try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch(e){}try{if(location.pathname!=='/'||sessionStorage.ls)document.documentElement.dataset.intro='seen';sessionStorage.ls=1}catch(e){document.documentElement.dataset.intro='seen'}`;

@@ -26,7 +26,7 @@ export function Heritage() {
             </div>
           </Unveil>
           <Unveil from="right" delay={0.25} className="absolute -right-4 -bottom-10 w-[44%] sm:right-0 lg:-right-[16%] lg:-bottom-24">
-            <Parallax className="aspect-[3/4] outline-8 outline-ivory" amount={5}><Photo picture={editorial.setting} sizes="(min-width:64rem) 22vw, 44vw" /></Parallax>
+            <Parallax className="aspect-[3/4] outline-8 outline-paper" amount={5}><Photo picture={editorial.setting} sizes="(min-width:64rem) 22vw, 44vw" /></Parallax>
           </Unveil>
         </div>
         <div className="pt-6 lg:col-span-5 lg:col-start-8 lg:pt-[12vh]">

@@ -50,15 +50,15 @@ export function Catalogue({ products, filterable = true }: { products: Product[]
   return (
     <section aria-label="Creations" className="wrap pb-32">
       <h2 className="sr-only">Browse the creations</h2>
-      <div id="search" className="flex flex-col gap-6 border-b border-espresso/15 pb-6 md:flex-row md:items-end md:justify-between">
+      <div id="search" className="flex flex-col gap-6 border-b border-strong/15 pb-6 md:flex-row md:items-end md:justify-between">
         <label className="relative block w-full md:max-w-sm">
           <span className="sr-only">Search creations</span>
           <Search size={19} strokeWidth={1.4} className="absolute top-1/2 left-0 -translate-y-1/2" />
-          <input ref={input} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or craft" className="field pr-11 pl-8 placeholder:text-charcoal/70 [&::-webkit-search-cancel-button]:hidden" />
+          <input ref={input} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or craft" className="field pr-11 pl-8 placeholder:text-ink/70 [&::-webkit-search-cancel-button]:hidden" />
           {query && <button type="button" onClick={() => { setQuery(""); input.current?.focus(); }} aria-label="Clear search" className="absolute top-0 right-0 grid size-11 cursor-pointer place-items-center"><X size={17} /></button>}
         </label>
         <label className="flex items-center gap-3">
-          <span className="whitespace-nowrap text-charcoal/75">Sort by</span>
+          <span className="whitespace-nowrap text-ink/75">Sort by</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="field cursor-pointer pr-2">
             {sorts.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
@@ -68,13 +68,13 @@ export function Catalogue({ products, filterable = true }: { products: Product[]
         <div role="group" aria-label="Filter by collection" className="-mx-[var(--gutter)] flex gap-x-7 overflow-x-auto px-[var(--gutter)] py-3 [scrollbar-width:none] lg:flex-wrap">
           {[{ slug: "all" as const, name: "All" }, ...filters].map((c) => (
             <button key={c.slug} type="button" aria-pressed={only === c.slug} onClick={() => setOnly(c.slug)}
-              className="relative cursor-pointer py-3 whitespace-nowrap text-charcoal/75 transition-colors hover:text-espresso aria-pressed:text-burgundy">
-              {c.name}{only === c.slug && <m.span layoutId="filter" className="absolute inset-x-0 bottom-2 h-px bg-burgundy" />}
+              className="relative cursor-pointer py-3 whitespace-nowrap text-ink/75 transition-colors hover:text-strong aria-pressed:text-accent">
+              {c.name}{only === c.slug && <m.span layoutId="filter" className="absolute inset-x-0 bottom-2 h-px bg-accent" />}
             </button>
           ))}
         </div>
       )}
-      <p aria-live="polite" className="py-5 text-charcoal/75">{shown.length === 1 ? "1 creation" : `${shown.length} creations`}</p>
+      <p aria-live="polite" className="py-5 text-ink/75">{shown.length === 1 ? "1 creation" : `${shown.length} creations`}</p>
 
       {shown.length ? (
         <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-20">

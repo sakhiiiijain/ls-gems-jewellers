@@ -19,6 +19,10 @@ Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lenis and Lucide.
 
 `scripts/grade-photos.py` prepares new catalogue photographs (needs Pillow, numpy, scipy).
 
+## Dark mode
+
+The site opens in light. The sun/moon button in the header switches it, and the choice is remembered on that device. Both sets of colours are at the top of `src/app/globals.css`: change the "Roles" for light, and the `html[data-theme="dark"]` block for dark. In components use the role names (`bg-paper`, `text-ink`, `text-strong`, `text-accent`, `text-gild`) for anything that should follow the theme; `espresso`, `ivory` and `burgundy` stay fixed.
+
 ## To confirm with the business before launch
 
 1. **Founding year.** The brief said 1962; the current website says 1986. The site uses 1986.

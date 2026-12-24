@@ -30,12 +30,12 @@ export function ProductCard({ product: p, onQuickView, sizes = "(min-width:64rem
         </button>
       </div>
       <div className={`flex flex-col pt-4 ${feature ? "" : "flex-1"}`}>
-        <p className="text-[0.95rem] text-gold-ink">{collectionName(p.collections[0])}</p>
+        <p className="text-[0.95rem] text-gild">{collectionName(p.collections[0])}</p>
         <h3 className="mt-0.5 text-[1.3rem] leading-tight sm:text-[1.5rem]"><Link href={`/creations/${p.slug}`} className="link-quiet">{p.name}</Link></h3>
-        <p className="mt-2 line-clamp-2 text-[0.98rem] leading-snug text-charcoal/80 max-sm:hidden">{p.description}</p>
+        <p className="mt-2 line-clamp-2 text-[0.98rem] leading-snug text-ink/80 max-sm:hidden">{p.description}</p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-3 text-[0.98rem]">
           <span>{p.weight && <span className="block">{p.weight}</span>}Price on request</span>
-          <a href={whatsapp(pieceMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Inquire about ${p.name} on WhatsApp`} className="link text-burgundy">Inquire</a>
+          <a href={whatsapp(pieceMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Inquire about ${p.name} on WhatsApp`} className="link text-accent">Inquire</a>
         </div>
       </div>
     </article>

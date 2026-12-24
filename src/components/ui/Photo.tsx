@@ -7,7 +7,7 @@ import type { Picture } from "@/data/types";
 export function Photo({ picture, sizes, className = "", eager = false }: { picture: Picture; sizes: string; className?: string; eager?: boolean }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   if (state === "error")
-    return <div role="img" aria-label={picture.alt} className="absolute inset-0 grid place-items-center bg-[#e9e1d0] p-6 text-center font-serif text-lg text-charcoal/70">Photograph unavailable</div>;
+    return <div role="img" aria-label={picture.alt} className="absolute inset-0 grid place-items-center bg-plate p-6 text-center font-serif text-lg text-ink/70">Photograph unavailable</div>;
   return (
     <Image
       src={picture.src} alt={picture.alt} fill sizes={sizes} quality={eager ? 80 : 70}

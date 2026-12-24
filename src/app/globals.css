@@ -3,10 +3,19 @@
 @theme {
   --color-espresso: #21150f;
   --color-gold: #b89a63;
-  --color-gold-ink: #7a6032; /* darker gold: passes AA for small text on ivory */
   --color-ivory: #f7f3ea;
   --color-burgundy: #541e27;
   --color-charcoal: #292522;
+  /* Roles: these change with the theme. The palette above never does. */
+  --color-paper: var(--color-ivory);
+  --color-clay: #f5eee0;
+  --color-plate: #e9e1d0;
+  --color-sheen: #f5efe2;
+  --color-ink: var(--color-charcoal);
+  --color-strong: var(--color-espresso);
+  --color-accent: var(--color-burgundy);
+  --color-solid: var(--color-burgundy);
+  --color-gild: #7a6032; /* darker gold: passes AA for small text on ivory */
   --font-serif: var(--font-ibarra), "Times New Roman", serif;
   --font-sans: var(--font-anek), system-ui, sans-serif;
   --font-deva: var(--font-tiro), serif;
@@ -15,16 +24,32 @@
   --breakpoint-xs: 26rem;
 }
 
-:root { --gutter: clamp(1.25rem, 4.5vw, 5rem); }
+:root { --gutter: clamp(1.25rem, 4.5vw, 5rem); color-scheme: light; }
 
-html { background: var(--color-ivory); -webkit-text-size-adjust: 100%; }
+/* Dark: the page sits a shade below espresso, so espresso sections still read as raised. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #150e0a;
+  --color-clay: #150e0a;
+  --color-plate: #2b1e17;
+  --color-sheen: #3a2a20;
+  --color-ink: #e4dac8;
+  --color-strong: #f7f3ea;
+  --color-accent: #e3a99f;
+  --color-solid: #74303b;
+  --color-gild: #c8ab74;
+}
+.moon, html[data-theme="dark"] .sun { display: block; }
+.sun, html[data-theme="dark"] .moon { display: none; }
+
+html { background: var(--color-paper); -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  color: var(--color-charcoal);
-  background: var(--color-ivory);
+  color: var(--color-ink);
+  background: var(--color-paper);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -61,7 +86,7 @@ p { text-wrap: pretty; }
   }
   .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: left; }
   .btn:hover, .btn:focus-visible { color: var(--color-espresso); border-color: var(--color-gold); }
-  .btn-solid { background: var(--color-burgundy); color: var(--color-ivory); border-color: var(--color-burgundy); }
+  .btn-solid { background: var(--color-solid); color: var(--color-ivory); border-color: var(--color-solid); }
   .btn-ivory { background: var(--color-ivory); color: var(--color-espresso); border-color: var(--color-ivory); }
   .btn:disabled { opacity: 0.6; cursor: default; }
 
@@ -75,11 +100,12 @@ p { text-wrap: pretty; }
   .link-quiet:hover, .link-quiet[aria-current="page"], .link-quiet[aria-expanded="true"] { background-size: 100% 1px; background-position: 0 100%; }
 
   .field {
-    width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(41 37 34 / 0.4);
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
     padding: 0.7rem 0; font-size: 1.0625rem; border-radius: 0; transition: border-color 0.3s;
   }
-  .field:focus { outline: none; border-color: var(--color-burgundy); box-shadow: 0 1px 0 var(--color-burgundy); }
-  .field[aria-invalid="true"] { border-color: var(--color-burgundy); }
+  .field:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 1px 0 var(--color-accent); }
+  .field[aria-invalid="true"] { border-color: var(--color-accent); }
+  .field option { background: var(--color-paper); color: var(--color-ink); }
 }
 
 @keyframes redraw {
@@ -118,7 +144,7 @@ html[data-intro="seen"] .intro { display: none; }
 @keyframes veil { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
-.skeleton { background: linear-gradient(100deg, #ebe4d5 40%, #f5efe2 50%, #ebe4d5 60%) 0 0 / 200% 100%; animation: shimmer 1.8s linear infinite; }
+.skeleton { background: linear-gradient(100deg, var(--color-plate) 40%, var(--color-sheen) 50%, var(--color-plate) 60%) 0 0 / 200% 100%; animation: shimmer 1.8s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }

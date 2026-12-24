@@ -20,10 +20,10 @@ export default function Page() {
             <h2 className="subtitle">The showroom</h2>
             <address className="mt-3 not-italic">{site.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
             <p className="mt-3">{site.hours.map((h) => <span key={h} className="block">{h}</span>)}</p>
-            <a href={site.maps} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block text-burgundy">Get directions</a>
+            <a href={site.maps} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block text-accent">Get directions</a>
           </Rise>
           {site.desks.map((d) => (
-            <Rise key={d.number} className="border-t border-espresso/15 pt-6">
+            <Rise key={d.number} className="border-t border-strong/15 pt-6">
               <h2 className="subtitle">{d.desk}, {d.person}</h2><p className="mt-1">{d.note}</p>
               <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2"><a href={tel(d.number)} className="link">{d.number}</a>{d.desk === "Retail" && <a href={whatsapp(generalMessage)} target="_blank" rel="noopener noreferrer" className="link">WhatsApp</a>}</p>
             </Rise>

@@ -12,6 +12,7 @@ import { site } from "@/data/site";
 import { generalMessage, whatsapp } from "@/lib/enquiry";
 import { useModal } from "@/lib/useModal";
 import { nav } from "./nav";
+import { ThemeToggle } from "./ThemeToggle";
 
 const drape = [0.76, 0, 0.18, 1] as const;
 
@@ -64,9 +65,9 @@ export function Header() {
         style={{ viewTransitionName: "site-header" }}
         onFocus={() => setHidden(false)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMega(false); }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-500 ease-silk ${hidden && !mega ? "-translate-y-full" : ""} ${clear ? "text-ivory" : "bg-ivory text-espresso"}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-500 ease-silk ${hidden && !mega ? "-translate-y-full" : ""} ${clear ? "text-ivory" : "bg-paper text-strong"}`}
       >
-        <div className={`wrap flex items-center justify-between gap-8 transition-[height] duration-500 ease-silk ${scrolled ? "h-[4.25rem]" : "h-[4.75rem] lg:h-24"}`}>
+        <div className={`wrap flex items-center justify-between gap-3 sm:gap-8 transition-[height] duration-500 ease-silk ${scrolled ? "h-[4.25rem]" : "h-[4.75rem] lg:h-24"}`}>
           <Link href="/" aria-label={`${site.name}, home`}><Monogram /></Link>
           <nav aria-label="Main" className="hidden items-center gap-7 lg:flex xl:gap-9">
             {nav.map((n) =>
@@ -81,6 +82,7 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-1">
             <Link href="/collections#search" aria-label="Search the collection" className="grid size-11 place-items-center transition-colors hover:text-gold"><Search size={20} strokeWidth={1.4} /></Link>
+            <ThemeToggle />
             <button type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)} className="-mr-2 grid size-11 cursor-pointer place-items-center lg:hidden"><Menu size={24} strokeWidth={1.3} /></button>
           </div>
         </div>
@@ -89,22 +91,22 @@ export function Header() {
           {mega && (
             <m.div id="mega" onPointerEnter={() => clearTimeout(timer.current)} onPointerLeave={leave}
               initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.6, ease: drape }}
-              className="absolute inset-x-0 top-full hidden border-t border-espresso/10 bg-ivory text-espresso lg:block">
+              className="absolute inset-x-0 top-full hidden border-t border-strong/10 bg-paper text-strong lg:block">
               <div className="wrap grid grid-cols-[1fr_minmax(0,30rem)] gap-16 py-12">
                 <div className="flex flex-col justify-between gap-8">
                   <ul className="grid grid-cols-2 gap-x-12">
                     {collections.map((c, i) => (
-                      <li key={c.slug} className="border-b border-espresso/12">
+                      <li key={c.slug} className="border-b border-strong/12">
                         <Link href={`/collections/${c.slug}`} onPointerEnter={() => setPreview(i)} onFocus={() => setPreview(i)}
-                          className={`flex items-baseline justify-between gap-4 py-3.5 font-serif text-[1.6rem] leading-tight transition-[padding,color] duration-500 ease-silk ${preview === i ? "pl-3 text-burgundy" : ""}`}>
-                          {c.name}<span lang="hi" className="font-deva text-base text-gold-ink">{c.hindi}</span>
+                          className={`flex items-baseline justify-between gap-4 py-3.5 font-serif text-[1.6rem] leading-tight transition-[padding,color] duration-500 ease-silk ${preview === i ? "pl-3 text-accent" : ""}`}>
+                          {c.name}<span lang="hi" className="font-deva text-base text-gild">{c.hindi}</span>
                         </Link>
                       </li>
                     ))}
                   </ul>
                   <Link href="/collections" className="link self-start">View every creation</Link>
                 </div>
-                <div className="relative aspect-[5/4] overflow-hidden bg-[#e9e1d0]">
+                <div className="relative aspect-[5/4] overflow-hidden bg-plate">
                   <AnimatePresence initial={false}>
                     <m.div key={preview} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
                       <Photo picture={{ ...collections[preview].image, alt: "" }} sizes="30rem" />

@@ -36,7 +36,7 @@ export function ContactForm() {
     <div>
       <label htmlFor={id}>{label}</label>
       <input id={id} name={id} className="field" aria-invalid={!!errors[id]} aria-describedby={errors[id] ? `${id}-error` : undefined} onChange={recheck} {...props} />
-      {errors[id] && <p id={`${id}-error`} className="mt-2 text-[0.98rem] text-burgundy">{errors[id]}</p>}
+      {errors[id] && <p id={`${id}-error`} className="mt-2 text-[0.98rem] text-accent">{errors[id]}</p>}
     </div>
   );
 
@@ -66,11 +66,11 @@ export function ContactForm() {
       <div className="sm:col-span-2">
         <label htmlFor="message">Your message</label>
         <textarea id="message" name="message" rows={4} className="field resize-y" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} onChange={recheck} />
-        {errors.message && <p id="message-error" className="mt-2 text-[0.98rem] text-burgundy">{errors.message}</p>}
+        {errors.message && <p id="message-error" className="mt-2 text-[0.98rem] text-accent">{errors.message}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
         <button className="btn btn-solid">Send with WhatsApp</button>
-        <p className="text-charcoal/75">Nothing is stored on this website.</p>
+        <p className="text-ink/75">Nothing is stored on this website.</p>
       </div>
     </form>
   );

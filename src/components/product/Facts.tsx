@@ -4,9 +4,9 @@ import type { Product } from "@/data/types";
 export function Facts({ product: p }: { product: Product }) {
   const rows = [["Gold purity", p.purity], ["Net gold weight", p.weight], ["Length", p.length], ["Detailing", p.detailing], ["Reference", p.reference], ["Price", "On request"]].filter((r): r is [string, string] => !!r[1]);
   return (
-    <dl className="border-t border-espresso/15">
+    <dl className="border-t border-strong/15">
       {rows.map(([k, v]) => (
-        <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-6 border-b border-espresso/15 py-3"><dt className="text-charcoal/75">{k}</dt><dd>{v}</dd></div>
+        <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-6 border-b border-strong/15 py-3"><dt className="text-ink/75">{k}</dt><dd>{v}</dd></div>
       ))}
     </dl>
   );

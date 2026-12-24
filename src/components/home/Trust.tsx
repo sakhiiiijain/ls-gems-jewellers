@@ -13,7 +13,7 @@ export function Trust() {
               <GoldLine delay={0.05} />
               <Rise className={`grid gap-x-10 gap-y-3 py-8 sm:grid-cols-[1fr_1.25fr] ${i === trust.length - 1 ? "pb-0" : ""}`}>
                 <h3 className="subtitle">{t.title}</h3>
-                <div><p>{t.text}</p><Link href={t.href} className="link mt-4 inline-block text-burgundy">{t.link}</Link></div>
+                <div><p>{t.text}</p><Link href={t.href} className="link mt-4 inline-block text-accent">{t.link}</Link></div>
               </Rise>
             </li>
           ))}

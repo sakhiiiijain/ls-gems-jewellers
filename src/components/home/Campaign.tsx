@@ -14,7 +14,7 @@ export function Campaign() {
   const clipPath = useTransform(p, [0.15, 1], ["inset(12% 26% 0% 26%)", "inset(0% 0% 0% 0%)"]);
   const scale = useTransform(p, [0, 1], [1.18, 1]);
   return (
-    <section className="on-dark relative bg-ivory pt-[clamp(5rem,11vw,11rem)]">
+    <section className="on-dark relative bg-paper pt-[clamp(5rem,11vw,11rem)]">
       <div ref={ref} className="relative h-[100svh] min-h-[42rem] overflow-hidden">
         <m.div className="absolute inset-0 bg-espresso" style={still ? undefined : { clipPath }}>
           <m.div className="absolute inset-0" style={still ? undefined : { scale }}><Photo picture={{ ...editorial.kundanMacro, focus: "50% 50%" }} sizes="100vw" /></m.div>

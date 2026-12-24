@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * a pointer presses more in by hand. Raw WebGL, one quad, idle when off-screen.
  */
 const VERT = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-const FRAG = `precision highp float;varying vec2 v;uniform sampler2D h,g;uniform vec2 px,l;uniform float a;
+const FRAG = `precision highp float;varying vec2 v;uniform sampler2D h,g;uniform vec2 px,l;uniform float a,k;
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  vec4 r=fract(sin(vec4(0.,1.,57.,58.)+dot(i,vec2(1.,57.)))*43758.5453);return mix(mix(r.x,r.y,f.x),mix(r.z,r.w,f.x),f.y);}
 float grain(vec2 u){vec2 q=u*vec2(a,1.);return n(q*260.)*.45+n(q*90.)*.35+n(q*22.)*.6;}
@@ -20,10 +20,11 @@ void main(){
  vec3 L=normalize(vec3((l-v)*vec2(a,1.)*1.1,.62));
  float d=max(dot(N,L),0.),flatd=L.z;
  float occ=1.-.2*smoothstep(.0,.3,H(v+(v-l)*.018)-c);
- vec3 clay=vec3(.955,.93,.875)*(.62+.42*d/max(flatd,.35)*.92)*occ;
+ float q=d/max(flatd,.35);
+ vec3 clay=mix(min(vec3(.955,.93,.875)*(.62+.386*q)*occ,vec3(.975,.955,.91)),vec3(.20,.142,.108)*(.1+.9*q*q)*occ,k);
  vec3 R=reflect(-L,N);float s=pow(max(R.z,0.),16.);
  vec3 gold=mix(vec3(.30,.19,.07),vec3(.80,.62,.32),smoothstep(.1,.95,d))+vec3(1.,.88,.6)*s*.55;
- gl_FragColor=vec4(mix(min(clay,vec3(.975,.955,.91)),gold,on),1.);
+ gl_FragColor=vec4(mix(clay,gold,on),1.);
 }`;
 
 type Pt = { x: number; y: number };
@@ -145,14 +146,14 @@ export function ClayRelief({ className }: { className?: string }) {
       }
       return laid < want;
     };
-    const L = uni("l");
+    const L = uni("l"), K = uni("k"), root = document.documentElement;
     const frame = () => {
       raf = 0;
       const more = lay();
       light.x += (aim.x - light.x) * 0.07; light.y += (aim.y - light.y) * 0.07;
       const moving = Math.abs(aim.x - light.x) + Math.abs(aim.y - light.y) > 0.002;
       if (dirty) { gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, leaf); dirty = false; }
-      gl.uniform2f(L, light.x, light.y); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(L, light.x, light.y); gl.uniform1f(K, root.dataset.theme === "dark" ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (visible && (more || moving)) wake();
     };
     const wake = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
@@ -165,16 +166,17 @@ export function ClayRelief({ className }: { className?: string }) {
     const lost = (e: Event) => { e.preventDefault(); setFailed(true); };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { resize(); wake(); } }, { rootMargin: "10%" });
     const ro = new ResizeObserver(() => { if (visible) { resize(); wake(); } });
-    io.observe(cv); ro.observe(cv);
+    const theme = new MutationObserver(wake);
+    io.observe(cv); ro.observe(cv); theme.observe(root, { attributeFilter: ["data-theme"] });
     const host = cv.parentElement!;
     host.addEventListener("pointermove", move); addEventListener("scroll", wake, { passive: true }); cv.addEventListener("webglcontextlost", lost);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); host.removeEventListener("pointermove", move);
+      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); theme.disconnect(); host.removeEventListener("pointermove", move);
       removeEventListener("scroll", wake); cv.removeEventListener("webglcontextlost", lost);
       tex.forEach((t) => gl.deleteTexture(t)); gl.deleteProgram(prog);
     };
   }, []);
 
-  if (failed) return <div className={className} style={{ background: "linear-gradient(145deg,#f3ede0,#e9e1d0)" }} />;
+  if (failed) return <div className={className} style={{ background: "linear-gradient(145deg,var(--color-clay),var(--color-plate))" }} />;
   return <canvas ref={ref} role="img" aria-label="A necklace pressed in relief into ivory plaster, gradually covered in gold leaf" className={className} />;
 }
